@@ -3,19 +3,22 @@ class Graph:
         # Initialize an empty dictionary to store the graph's adjacency list
         self.graph = {}
         self.visited = set()  # To keep track of cleaned rooms
+        self.charge = 100.0
     
     def add_node(self, node):
         # Add a new node to the graph with an empty list of neighbors
         self.graph[node] = []
     
     def add_edge(self, start, end):
-        # Ensure nodes exist and then add a directed edge from start to end
+        # Ensure nodes exist, then add a connection in both directions.
         if start not in self.graph:
             self.add_node(start)
         if end not in self.graph:
             self.add_node(end)
-        # Append end to the list of neighbors for the start node
-        self.graph[start].append(end)
+        if end not in self.graph[start]:
+            self.graph[start].append(end)
+        if start != end and start not in self.graph[end]:
+            self.graph[end].append(start)
 
     def print_adjacency_list(self):
         
@@ -28,9 +31,32 @@ class Graph:
             visited = set()
         visited.add(start)
         print(f"Cleaning in {start}...")
+
+        if start != "charger dock":
+            self.charge = max(0, self.charge - 16.67)
+            print(f"Battery remaining: {self.charge:.2f}%")
+            if self.charge <= 0:
+                print("Battery depleted! Searching for the charger dock...")
+                self.bfs(start)
+                return
+
+        # Count how many unvisited rooms each neighbor connects to
+        ranked = []
         for neighbor in self.graph[start]:
-            if neighbor not in visited and neighbor != "charger dock":
+            unvisited_count = 0
+            for room in self.graph[neighbor]:
+                if room not in visited and room != "charger dock":
+                    unvisited_count += 1
+            ranked.append((unvisited_count, neighbor))
+
+        # Highest count first
+        ranked.sort(reverse=True)
+
+        for count, neighbor in ranked:
+            if neighbor not in visited and neighbor != "charger dock" and self.charge > 0:
                 self.dfs(neighbor, visited)
+                if self.charge <= 0:
+                    return
 
     def bfs(self, start, visited=None):
 
