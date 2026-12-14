@@ -25,7 +25,7 @@ From here, I wanted to make the vacuum more sophisticated, so I added a charging
 
 I implemented the BFS queue with a simple Python list. I append newly discovered rooms to the back, mark them visited immediately, and take the next room from the front with `pop(0)`. This keeps two rooms that share a neighbor from adding it to the queue twice. BFS gets its own visited record because a room that DFS already cleaned may be the only way to reach the dock.
 
-The original house makes the output easier to interpret. Starting at `BedroomA`, BFS checks `BedroomA`, `Kitchen`, and `Living Room`. While examining `Living Room`’s neighbors, it discovers the dock and stops. The shortest route is `BedroomA` → `Living Room` → `charger dock`. `Kitchen` appears in the output because it was searched. The program stops at discovery. Driving back to the dock would require keeping track of which room led to each discovery.
+The original house makes the output easier to interpret. Starting at `BedroomA`, BFS checks `BedroomA`, `Kitchen`, and `Living Room`. While examining `Living Room`’s neighbors, it discovers the dock and stops. The shortest route is `BedroomA` to `Living Room` to `charger dock`. `Kitchen` appears in the output because it was searched. The program stops at discovery. Driving back to the dock would require keeping track of which room led to each discovery.
 
 ### Choosing a branch with limited battery
 
@@ -41,6 +41,6 @@ The first decision at `BedroomA` shows how the extra hallway changes the scores.
 | Kitchen | 2 | 2 |
 | Living Room | 2 | 2 |
 
-In the original house, `Living Room` wins the three-way tie. Its doorway to the dock contributes nothing to its cleaning score. In the expanded house, `Dining Room` gains a doorway to the unvisited `Hallway` and wins outright. The resulting cleaning order is `BedroomA` → `Dining Room` → `Hallway` → `Office` → `Guest Bedroom` → `Laundry Room`. At 0.00%, the search for the dock begins in the `Laundry Room`.
+In the original house, `Living Room` wins the three-way tie. Its doorway to the dock contributes nothing to its cleaning score. In the expanded house, `Dining Room` gains a doorway to the unvisited `Hallway` and wins outright. The resulting cleaning order is `BedroomA` to `Dining Room` to `Hallway` to `Office` to `Guest Bedroom` to `Laundry Room`. At 0.00%, the search for the dock begins in the `Laundry Room`.
 
 Comparing the two runs clarified what the greedy choice accomplishes. Adding one doorway changes which rooms get cleaned before power runs out. The score only looks one move ahead, and the simulation consumes the same amount of battery for each cleaned room.
