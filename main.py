@@ -4,11 +4,9 @@ print("\n============EXAMPLE1===================")
 print("Example 1: Original house graph")
 original_graph = Graph()
 
-# Add the original rooms and charger dock.
 for node in ("BedroomA", "Kitchen", "Living Room", "Dining Room", "charger dock"):
 	original_graph.add_node(node)
 
-# Add the original undirected connections.
 original_graph.add_edge("BedroomA", "Kitchen")
 original_graph.add_edge("Kitchen", "Living Room")
 original_graph.add_edge("Kitchen", "Dining Room")
